@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avenir de Thiawlène – Dons</title>
+<meta name="description" content="Soutenez l'académie de foot Avenir de Thiawlène : achetez des jetons (1 jeton = 100 FCFA) et payez avec Wave.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ADT Dons">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="Avenir de Thiawlène – Dons">
+<meta property="og:image" content="logo.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Charte ADT (d'après le logo) : noir #111, orange #e8651a, or #d9a521, blanc */
+:root{--bg:#f6f4f1;--card:#fff;--ink:#111;--mut:#5f5a55;--line:#e6e0da;--g:#e8651a;--g2:#c9520f;--gold:#d9a521;--blk:#111;--ok:#1f7a3a;--wave:#1dc8ff;--bad:#c8372d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.note{font-size:13px;color:var(--mut)}
+
+.top{background:radial-gradient(circle at 15% 0,#2a2a2a,#111 60%);color:#fff;border-bottom:6px solid var(--g)}
+.head{display:flex;gap:18px;align-items:center}
+.logo{width:clamp(78px,16vw,120px);height:auto;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.top .wrap{padding-block:26px 0}
+.top h1{font-size:clamp(32px,6.5vw,52px)}.top h1 b{color:var(--g)}
+.top .sub{margin:4px 0 18px;opacity:.9}
+.hook{margin:0 0 18px;max-width:720px}
+.hook h2{font-size:clamp(28px,5.5vw,42px);color:#fff;text-wrap:balance}
+.hook p{margin:8px 0 0;font-size:17px;color:#e8e2dc}
+.board{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.got{font:800 clamp(40px,8vw,64px)/1 "Barlow Condensed";color:var(--gold);white-space:nowrap}
+.gbar{height:18px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden;margin:12px 0 6px}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gold));border-radius:10px;transition:width .6s}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.stats b{font:800 24px "Barlow Condensed";display:block}
+.use{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.use li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:6px}.use b{color:var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:16px 14px}
+.tabs button{background:rgba(255,255,255,.12);color:#fff;flex:none}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+
+main{padding-block:26px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.pri{background:var(--g);color:#fff}.pri:hover{background:var(--g2)}
+.wave-b{background:var(--wave);color:#06202d;font-size:18px;min-height:52px}.wave-b:hover{filter:brightness(.95)}
+.golink{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:10px;background:var(--wave);color:#06202d;font-weight:700;text-decoration:none}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 22px}
+.pk{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;color:var(--ink);min-height:auto}
+.pk.on{border-color:var(--g);box-shadow:0 0 0 3px rgba(232,101,26,.2)}
+.pk b{display:block;font:800 30px/1.05 "Barlow Condensed";color:var(--g)}
+.pk span{font-size:15px;color:var(--mut)}.pk input{margin-top:6px}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.wv{background:#111;border-top:4px solid var(--wave);color:#fff;border-radius:16px;padding:20px}
+.wv h3{font-size:26px;color:var(--wave)}.wv ol{padding-left:20px;margin:10px 0}
+.code{font:800 40px/1 "Barlow Condensed";letter-spacing:.06em;background:rgba(29,200,255,.15);border:2px dashed var(--wave);border-radius:12px;padding:12px;text-align:center;margin:10px 0;overflow-wrap:anywhere}
+.qrbox{display:flex;gap:14px;align-items:center;margin:12px 0}
+.qrbox p{margin:0;font-size:14px;color:#d8e9f0}
+#qr{background:#fff;padding:8px;border-radius:10px;flex:none;line-height:0}
+#qr img,#qr canvas{width:132px;height:132px}
+.amt{font:700 24px "Barlow Condensed";color:var(--gold);white-space:nowrap}
+.form{display:grid;gap:12px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;min-height:22px}
+.msg{padding:12px 14px;border-radius:10px;background:rgba(232,101,26,.12);font-weight:600}
+.msg.err{background:rgba(200,55,45,.12);color:var(--bad)}
+
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.dn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dn b{display:block}.dn .a{font:800 24px "Barlow Condensed";color:var(--g);white-space:nowrap}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0 22px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:800 30px/1 "Barlow Condensed";white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
+.login{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;max-width:480px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--mut)}td.num{text-align:right;white-space:nowrap}
+.st{font-size:13px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.st.w{background:rgba(242,183,5,.2);color:#8a6700}.st.ok{background:rgba(31,122,58,.14);color:var(--ok)}.st.no{background:rgba(200,55,45,.15);color:var(--bad)}
+.act{display:flex;gap:6px;flex-wrap:wrap}.act button{min-height:38px;padding:0 12px}
+.no-b{background:var(--bad);color:#fff}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.gal button{flex:0 0 min(86%,720px);scroll-snap-align:center;padding:0;border-radius:16px;overflow:hidden;background:#111;min-height:0;line-height:0}
+.gal img{width:100%;height:min(62vh,460px);object-fit:cover;display:block}
+.gnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;font-weight:600}
+.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:24px;width:48px;padding:0}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lb button{position:absolute;top:12px;right:12px;background:#fff;color:#111;font-size:24px;width:48px;padding:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#0f1a14;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:9;max-width:90vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.inst{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--g);color:#fff;padding:10px max(4vw,16px);font-weight:600}
+.inst[hidden]{display:none}
+.inst span{font-size:15px;line-height:1.3}
+.inst button{background:#fff;color:var(--g);flex:none;min-height:40px}
+.inst .x{background:transparent;color:#fff;padding:0 8px;font-size:22px}
+footer{text-align:center;padding:20px 20px calc(48px + env(safe-area-inset-bottom));font-size:13px;color:#bbb;background:#111;border-top:4px solid var(--g)}
+
+@media(max-width:700px){.board,.pay{grid-template-columns:minmax(0,1fr)}.qrbox{flex-direction:column;text-align:center}#qr img,#qr canvas{width:200px;height:200px}}
+@media(max-width:600px){table{font-size:13px}thead{display:none}tr{display:grid;padding-block:10px}td{display:flow-root;border:0;padding:3px 10px 3px 8em;text-align:start}td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="inst" id="inst" hidden><span id="instTxt">Installez l'application ADT Dons sur votre téléphone</span><div style="display:flex;gap:4px"><button type="button" id="instBtn">Installer</button><button type="button" class="x" id="instX" aria-label="Fermer">×</button></div></div>
+<header class="top">
+  <div class="wrap">
+    <div class="head">
+      <img class="logo" alt="Logo Avenir de Thiawlène (A.D.T)" src="logo.webp" width="120" height="137">
+      <div>
+        <h1>Avenir de <b>Thiawlène</b></h1>
+        <p class="sub">Académie de foot A.D.T · Soutenez nos jeunes joueurs</p>
+      </div>
+    </div>
+    <div class="hook">
+      <h2>Nos jeunes ont le talent. Donnez-leur les moyens.</h2>
+      <p>Ballons, maillots, déplacements en tournoi, licences : tout ça a un prix. Un jeton coûte 100 FCFA, prenez-en autant que vous voulez. L'argent arrive directement sur le compte Wave de l'académie.</p>
+    </div>
+    <div class="board" aria-live="polite">
+      <div>
+        <div class="got" id="gGot">…</div>
+        <div>collectés sur un objectif de <b id="gObj">…</b></div>
+        <div class="gbar"><i id="gBar"></i></div>
+        <div class="stats"><span><b id="gPct">0 %</b>de l'objectif</span><span><b id="gDon">0</b>donateurs</span></div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:8px">À quoi servent vos dons</h3>
+        <ul class="use"><li>Ballons, maillots, chasubles<b>40 %</b></li><li>Déplacements en tournoi<b>35 %</b></li><li>Licences des jeunes joueurs<b>25 %</b></li></ul>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="don" aria-selected="true">Faire un don</button>
+      <button role="tab" data-t="album" aria-selected="false">Album</button>
+      <button role="tab" data-t="wall" aria-selected="false">Donateurs</button>
+      <button role="tab" data-t="admin" aria-selected="false">Admin</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="panel on" id="p-don">
+  <h2 style="font-size:36px">Combien de jetons pour l'académie ?</h2>
+  <p><b>1 jeton = <span class="px">100</span> FCFA.</b> 1. Choisissez vos jetons · 2. Mettez vos informations · 3. Cliquez sur <b>Payer avec Wave</b> : Wave s'ouvre directement sur le code marchand de l'académie avec le bon montant. Les dons ne sont pas remboursables.</p>
+  <div class="packs" id="packs"></div>
+  <div class="pay">
+    <div class="wv">
+      <h3>Votre don</h3>
+      <div class="qrbox"><div id="qr" aria-label="QR code de paiement Wave"></div>
+        <p>Scannez ce QR code avec Wave (ou depuis un autre téléphone) : le montant est déjà rempli.</p></div>
+      <p id="mcodeL" style="margin:8px 0 0" hidden>Code marchand de l'académie : <b id="mcode"></b></p>
+      <p style="margin:0">Jetons : <span class="amt" id="nj">—</span> × <span class="px">100</span> FCFA</p>
+      <p style="margin:4px 0 0">Montant à payer : <span class="amt" id="amt">—</span></p>
+    </div>
+    <form class="card form" id="donForm">
+      <div><label for="nom">Votre nom</label><input id="nom" placeholder="ex. Awa Ndiaye" maxlength="40"></div>
+      <label class="chk"><input type="checkbox" id="anon"> Rester anonyme sur le mur des donateurs</label>
+      <div><label for="payTel">Numéro Wave qui a payé</label><input id="payTel" inputmode="tel" placeholder="77 123 45 67" required></div>
+      <button class="wave-b" id="sendPay" type="submit">Payer avec Wave</button>
+      <p class="note" style="margin:0">Payez avec le même numéro Wave : c'est lui qui permet à l'académie de retrouver votre don.</p>
+      <div id="payMsg" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="panel" id="p-album">
+  <h2 style="font-size:36px">L'album de l'académie</h2>
+  <p class="note" style="margin:4px 0 12px">Saison 2025 – 2026 · Balayez pour voir les photos, touchez une photo pour l'agrandir.</p>
+  <div class="gal" id="gal"></div>
+  <div class="gnav"><button type="button" class="ghost" id="gPrev" aria-label="Photo précédente">‹</button><span id="gNum">1 / 5</span><button type="button" class="ghost" id="gNext" aria-label="Photo suivante">›</button></div>
+</section>
+
+<section class="panel" id="p-wall">
+  <h2 style="font-size:36px">Ils soutiennent Avenir de Thiawlène</h2>
+  <div class="wall" id="wall"></div>
+  <p class="note">Seuls les dons vérifiés par l'académie apparaissent ici.</p>
+</section>
+
+<section class="panel" id="p-admin">
+  <h2 style="font-size:36px">Espace admin</h2>
+  <form class="login" id="loginForm">
+    <div><label for="mdp">Mot de passe admin</label><input id="mdp" type="password" autocomplete="current-password"></div>
+    <button class="pri" type="submit">Entrer</button>
+  </form>
+  <div id="adminBox" hidden>
+    <p class="note">Dans Wave Business, retrouvez chaque paiement par le numéro et le montant, puis validez.</p>
+    <div class="kpi" id="kpi"></div>
+    <table><thead><tr><th>Date</th><th>Donateur</th><th>Numéro</th><th>N° don</th><th>Don</th><th>Statut</th><th>Action</th></tr></thead><tbody id="pays"></tbody></table>
+  </div>
+</section>
+</main>
+<footer>Avenir de Thiawlène · Application réalisée par Cheikh Diop Mbodja Fara</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button type="button" id="lbX" aria-label="Fermer">×</button></div>
+<script src="config.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(v){return String(v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fcfa=function(n){return Number(n).toLocaleString('fr-FR')+' FCFA'};
+var PACKS=[{n:10,lb:'Supporter'},{n:50,lb:'Ami du club'},{n:100,lb:'Parrain'},{n:0}];
+var PRIX=100,pack=50,custom=0,mdp='',admin=[],LIEN='https://pay.wave.com/m/M_nEj86bXjxYxC',qr=null;
+var payUrl=function(){return LIEN+'?amount='+(nbJ()*PRIX)};
+function drawQr(){var el=$('#qr');if(!window.QRCode||!el)return;var u=payUrl();if(!qr){qr=new QRCode(el,{text:u,width:264,height:264,correctLevel:QRCode.CorrectLevel.M})}else qr.makeCode(u);el.style.opacity=nbJ()?1:.25}
+var toast=function(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)};
+// URL /exec du déploiement Apps Script (utilisée quand la page est hébergée hors de Google, ex. Vercel)
+var API_URL=window.API_URL||'';
+var run=function(fn,args,ok,ko){
+  ko=ko||function(e){toast(e.message||'Erreur')};
+  if(window.google&&google.script&&google.script.run){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,args);return}
+  if(!/^https:\/\/script\.google\.com\//.test(API_URL)){ko(new Error('Application pas encore reliée à la Google Sheet (API_URL).'));return}
+  var body={getAdmin:{mdp:args[0]},changerStatut:{mdp:args[0],row:args[1],statut:args[2]},envoyerDon:{don:args[0]}}[fn];
+  var req=fn==='getPublic'?fetch(API_URL+'?action=public'):fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:fn},body))});
+  req.then(function(r){return r.json()}).then(function(j){if(j.ok)ok(j.data);else ko(new Error(j.error||'Erreur'))}).catch(function(){ko(new Error('Connexion impossible. Réessayez.'))});
+};
+var nbJ=function(){return pack||custom};
+
+function showAmt(){$('#nj').textContent=nbJ()||'—';$('#amt').textContent=nbJ()?fcfa(nbJ()*PRIX):'—';drawQr()}
+function renderPacks(){
+  $('#packs').innerHTML=PACKS.map(function(p){return p.n
+    ?'<button type="button" class="pk '+(p.n===pack?'on':'')+'" data-p="'+p.n+'"><b>'+p.n+' jetons</b><span>'+fcfa(p.n*PRIX)+' · '+p.lb+'</span></button>'
+    :'<div class="pk '+(pack===0?'on':'')+'"><b>Autre nombre</b><span>1 jeton = '+PRIX+' FCFA</span><input id="free" type="number" min="1" step="1" inputmode="numeric" placeholder="ex. 30 jetons" aria-label="Nombre de jetons" value="'+(custom||'')+'"></div>'}).join('');
+  showAmt();
+}
+function load(){
+  run('getPublic',[],function(d){
+    PRIX=d.prix;document.querySelectorAll('.px').forEach(function(e){e.textContent=PRIX});
+    if(d.lien)LIEN=d.lien;
+    if(d.code){$('#mcode').textContent=d.code;$('#mcodeL').hidden=false}
+    $('#gGot').textContent=fcfa(d.total);$('#gObj').textContent=fcfa(d.objectif);$('#gDon').textContent=d.donateurs;
+    var pc=d.objectif?d.total/d.objectif*100:0;$('#gPct').textContent=Math.floor(pc)+' %';$('#gBar').style.width=Math.min(100,pc).toFixed(1)+'%';
+    $('#wall').innerHTML=d.mur.length?d.mur.map(function(x){return '<div class="dn"><div><b>'+esc(x.nom)+'</b><span class="note">'+esc(x.date)+'</span></div><span class="a">'+x.jetons+' jetons</span></div>'}).join(''):'<div class="card">Personne n\'a encore donné. Votre nom peut être le premier ici.</div>';
+    renderPacks();
+  });
+}
+function renderAdmin(){
+  var ok=admin.filter(function(p){return p.statut==='Validé'}),w=admin.filter(function(p){return p.statut==='À vérifier'});
+  var sum=function(a){return a.reduce(function(s,p){return s+p.montant},0)};
+  $('#kpi').innerHTML='<div><b>'+fcfa(sum(ok))+'</b><span>Dons validés</span></div><div><b>'+fcfa(sum(w))+'</b><span>'+w.length+' don(s) à vérifier</span></div><div><b>'+ok.length+'</b><span>Donateurs</span></div><div><b>'+(ok.length?fcfa(Math.round(sum(ok)/ok.length)):'—')+'</b><span>Don moyen</span></div>';
+  var cls={'À vérifier':'w','Validé':'ok','Refusé':'no'};
+  var L=['Date','Donateur','Numéro','N° don','Don','Statut','Action'];
+  $('#pays').innerHTML=admin.map(function(p){var c=[
+    esc(p.date),(p.nom?esc(p.nom):'—')+(p.anon?' <span class="note">(anonyme)</span>':''),esc(p.tel),esc(p.ref),
+    p.jetons+' jetons<br><span class="note">'+fcfa(p.montant)+'</span>',
+    '<span class="st '+(cls[p.statut]||'w')+'">'+esc(p.statut)+'</span>',
+    p.statut==='À vérifier'?'<div class="act"><button class="pri" data-ok="'+p.row+'">Valider</button><button class="no-b" data-no="'+p.row+'">Refuser</button></div>':''];
+    return '<tr>'+c.map(function(v,i){return '<td data-l="'+L[i]+'"'+(i===4?' class="num"':'')+'>'+v+'</td>'}).join('')+'</tr>'}).join('');
+}
+function show(t){document.querySelectorAll('[role=tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});if(t==='wall')load()}
+
+document.addEventListener('input',function(e){if(e.target.id==='free'){custom=Math.max(0,parseInt(e.target.value)||0);showAmt()}});
+document.addEventListener('focusin',function(e){if(e.target.id==='free'&&pack!==0){pack=0;document.querySelectorAll('.pk').forEach(function(k){k.classList.toggle('on',!k.dataset.p)});showAmt()}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)show(b.dataset.t);
+  if(b.dataset.p){pack=+b.dataset.p;renderPacks()}
+  var row=b.dataset.ok||b.dataset.no;
+  if(row){b.disabled=true;run('changerStatut',[mdp,+row,b.dataset.ok?'Validé':'Refusé'],function(d){admin=d;renderAdmin();load();toast('Statut enregistré')},function(er){b.disabled=false;toast(er.message)})}
+});
+$('#donForm').addEventListener('submit',function(e){e.preventDefault();var m=$('#payMsg'),btn=$('#sendPay');
+  if(!nbJ()){m.className='msg err';m.textContent='Choisissez au moins 1 jeton.';return}
+  // on ouvre l'onglet tout de suite (pendant le clic) pour que le navigateur ne le bloque pas
+  var w=null;try{w=window.open('','_blank')}catch(x){}
+  if(w)w.document.write('<p style="font:18px sans-serif;padding:30px">Ouverture de Wave…</p>');
+  btn.disabled=true;m.className='msg';m.textContent='Enregistrement de votre don…';
+  var anon=$('#anon').checked,nom=$('#nom').value.trim();
+  run('envoyerDon',[{nom:nom,anon:anon,tel:$('#payTel').value,jetons:nbJ()}],function(r){
+    btn.disabled=false;
+    if(w&&!w.closed)w.location.href=r.lien;
+    m.className='msg';
+    m.innerHTML='Merci'+(nom&&!anon?' '+esc(nom):'')+' ! Don n° <b>'+esc(r.id)+'</b> : '+r.jetons+' jetons = '+fcfa(r.montant)+'. Terminez le paiement dans Wave. Votre don apparaîtra dès que l\'académie l\'aura vérifié.'+
+      '<a class="golink" target="_blank" rel="noopener" href="'+esc(r.lien)+'">Wave ne s\'est pas ouvert ? Payer '+fcfa(r.montant)+'</a>';
+  },function(er){btn.disabled=false;
+    // même si l'enregistrement échoue, le donateur peut payer : Wave s'ouvre quand même
+    if(w&&!w.closed)w.location.href=payUrl();
+    m.className='msg err';
+    m.innerHTML='Votre don n\'a pas pu être enregistré automatiquement ('+esc(er.message)+'). Vous pouvez quand même payer : envoyez ensuite la capture du paiement à l\'académie.'+
+      '<a class="golink" target="_blank" rel="noopener" href="'+esc(payUrl())+'">Payer '+fcfa(nbJ()*PRIX)+' avec Wave</a>';
+  });
+});
+$('#loginForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#mdp').value;
+  run('getAdmin',[v],function(d){mdp=v;admin=d;$('#loginForm').hidden=true;$('#adminBox').hidden=false;renderAdmin()});
+});
+renderPacks();load();
+
+/* ---------- Album photos (hébergées sur GitHub, servies par jsDelivr) ---------- */
+var PH=[1,2,3,4,5].map(function(i){return 'adt-dons/album/photo-'+i+'.webp'});
+var CDN='https://cdn.jsdelivr.net/gh/devcheikh/ecole-de-foot@adt-dons/',RAW='https://raw.githubusercontent.com/devcheikh/ecole-de-foot/adt-dons/';
+$('#gal').innerHTML=PH.map(function(p,i){return '<button type="button" data-ph="'+i+'"><img loading="lazy" src="'+CDN+p+'" onerror="this.onerror=null;this.src=\''+RAW+p+'\'" alt="Photo '+(i+1)+' de l\'académie Avenir de Thiawlène"></button>'}).join('');
+var gal=$('#gal'),cur=0;
+function goPh(i){cur=Math.max(0,Math.min(PH.length-1,i));gal.children[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+gal.addEventListener('scroll',function(){var w=gal.children[0].offsetWidth+12;cur=Math.round(gal.scrollLeft/w);$('#gNum').textContent=(cur+1)+' / '+PH.length});
+$('#gPrev').addEventListener('click',function(){goPh(cur-1)});
+$('#gNext').addEventListener('click',function(){goPh(cur+1)});
+gal.addEventListener('click',function(e){var b=e.target.closest('[data-ph]');if(!b)return;$('#lbImg').src=b.querySelector('img').src;$('#lb').hidden=false});
+$('#lbX').addEventListener('click',function(){$('#lb').hidden=true});
+$('#lb').addEventListener('click',function(e){if(e.target.id==='lb')$('#lb').hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#lb').hidden=true;if(!$('#p-album').classList.contains('on'))return;if(e.key==='ArrowRight')goPh(cur+1);if(e.key==='ArrowLeft')goPh(cur-1)});
+
+/* ---------- Installation de l'application (Android / iPhone) ---------- */
+var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var deferred=null,closed=false;try{closed=sessionStorage.getItem('instX')==='1'}catch(x){}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone&&!closed)$('#inst').hidden=false});
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(ios&&!standalone&&!closed){$('#instTxt').textContent='iPhone : touchez Partager puis « Sur l\'écran d\'accueil » pour installer ADT Dons';$('#instBtn').hidden=true;$('#inst').hidden=false}
+$('#instBtn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted')$('#inst').hidden=true;deferred=null})});
+$('#instX').addEventListener('click',function(){$('#inst').hidden=true;try{sessionStorage.setItem('instX','1')}catch(x){}});
+window.addEventListener('appinstalled',function(){$('#inst').hidden=true;toast('Application installée ✓')});
+})();
+</script>
+</body>
+</html>
